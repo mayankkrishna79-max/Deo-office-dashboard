@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b46">
+<title>DEO Office | Tools Dashboard</title>
+<style>
+:root{--navy:#102b46;--blue:#1769aa;--cyan:#e8f5ff;--ink:#172536;--muted:#667789;--bg:#f3f6fa;--card:#fff;--line:#e2e9f0;--shadow:0 8px 28px rgba(18,43,70,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Noto Sans Devanagari",sans-serif}
+header{background:linear-gradient(120deg,#102b46,#185d91);color:white;padding:28px 18px 34px}
+.wrap{max-width:1120px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:14px;background:#fff;color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:19px}.brand small{display:block;opacity:.8;letter-spacing:1.4px;font-size:10px;margin-bottom:4px}.brand strong{font-size:19px;letter-spacing:.3px}.pill{border:1px solid #ffffff55;border-radius:99px;padding:8px 12px;font-size:12px}
+.hero{padding-top:34px}.hero h1{font-size:clamp(27px,5vw,42px);margin:0 0 9px}.hero p{margin:0;color:#d8e8f5;line-height:1.6;max-width:650px}
+main{padding:24px 18px 54px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:-44px;position:relative}.stat{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:15px 17px;box-shadow:var(--shadow)}.stat b{display:block;font-size:24px;color:var(--blue)}.stat span{font-size:12px;color:var(--muted)}
+.controls{display:flex;gap:10px;margin:26px 0 16px;flex-wrap:wrap}.search{flex:1;min-width:220px;position:relative}.search input{width:100%;padding:14px 15px 14px 42px;border:1px solid var(--line);border-radius:12px;font-size:14px;outline:none;background:white}.search input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1769aa18}.search span{position:absolute;left:14px;top:12px;color:var(--muted);font-size:18px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}.filter{border:1px solid var(--line);background:white;color:#405368;padding:9px 13px;border-radius:99px;font-size:12px;cursor:pointer}.filter.active{background:var(--navy);border-color:var(--navy);color:white}
+.section-title{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:12px 0 14px}.section-title h2{font-size:19px;margin:0}.section-title span{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.tool{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 3px 14px rgba(18,43,70,.035);display:flex;flex-direction:column;min-height:190px;transition:.18s}.tool:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#c7dced}.tool-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.ico{width:42px;height:42px;border-radius:12px;background:var(--cyan);display:grid;place-items:center;font-size:21px}.tag{font-size:10px;color:#28628d;background:#edf6fc;padding:6px 9px;border-radius:99px}.tool h3{font-size:16px;margin:14px 0 7px}.tool p{font-size:12px;line-height:1.55;color:var(--muted);margin:0 0 17px;flex:1}.open{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:var(--navy);color:white;border-radius:10px;padding:10px 13px;font-size:12px;font-weight:700}.open:hover{background:var(--blue)}.empty{display:none;text-align:center;padding:35px;color:var(--muted);background:white;border:1px dashed var(--line);border-radius:14px}
+footer{border-top:1px solid var(--line);padding:22px 18px;text-align:center;color:var(--muted);font-size:12px;line-height:1.7}footer strong{color:var(--navy)}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:540px){.grid{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:12px}.stat b{font-size:20px}.pill{display:none}.hero{padding-top:27px}.tool{min-height:170px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top"><div class="brand"><div class="logo">DEO</div><div><small>FOR EDUCATORS, BY EDUCATORS</small><strong>DEO OFFICE</strong></div></div><div class="pill">TEACHER TOOLS & SERVICES</div></div>
+  <div class="hero"><h1>सभी उपयोगी टूल्स, एक ही जगह</h1><p>शिक्षकों की सुविधा के लिए उपयोगी वेब टूल्स और सेवाओं का एक सरल संग्रह। अपनी जरूरत का टूल खोजें और सीधे इस्तेमाल करें।</p></div>
+</div></header>
+<main class="wrap">
+  <div class="stats">
+    <div class="stat"><b id="toolCount">0</b><span>उपलब्ध टूल्स</span></div>
+    <div class="stat"><b id="categoryCount">0</b><span>श्रेणियाँ</span></div>
+    <div class="stat"><b>24×7</b><span>ऑनलाइन उपलब्धता*</span></div>
+  </div>
+  <div class="controls"><div class="search"><span>⌕</span><input id="search" type="search" placeholder="टूल का नाम या काम लिखकर खोजें..." aria-label="टूल खोजें"></div></div>
+  <div class="filters" id="filters"></div>
+  <div class="section-title"><h2 id="heading">सभी टूल्स</h2><span id="resultCount"></span></div>
+  <div class="grid" id="grid"></div><div class="empty" id="empty">कोई टूल नहीं मिला। दूसरे शब्द से खोजें।</div>
+</main>
+<footer><strong>DEO OFFICE</strong><br>For Educators, By Educators · For a Better Tomorrow<br><span>*टूल्स की उपलब्धता संबंधित वेबसाइट पर निर्भर करती है।</span></footer>
+<script>
+/* नए टूल जोड़ने के लिए नीचे TOOLS सूची में एक नया object कॉपी करके जोड़ें।
+   category का नाम नया रखने पर उसका filter अपने-आप बन जाएगा। */
+const TOOLS = [
+ {name:"अवकाश एवं सेवा आवेदन पोर्टल",desc:"CL, EL, Medical, Maternity सहित विभिन्न प्रकार के आधिकारिक आवेदन तैयार करें।",category:"अवकाश एवं आवेदन",icon:"📄",url:"https://mayankkrishna79-max.github.io/Application/"},
+ {name:"Asset & Liability Form",desc:"शिक्षकों के लिए संपत्ति एवं दायित्व विवरण तैयार करने का टूल।",category:"शिक्षक सेवाएँ",icon:"📋",url:"https://mayankkrishna79-max.github.io/Asset-/"},
+ {name:"Marks Conversion Tool",desc:"e-Shikshakosh के अंग्रेजी डेटा को हिंदी प्रारूप में बदलने और अंक संबंधी कार्यों के लिए।",category:"परीक्षा एवं अंक",icon:"📊",url:"https://mayankkrishna79-max.github.io/marks/"},
+ {name:"STET Declaration",desc:"STET से संबंधित घोषणा/विवरण के लिए ऑनलाइन टूल।",category:"परीक्षा एवं अंक",icon:"🎓",url:"https://mayankkrishna79-max.github.io/stet2026/"},
+ {name:"TRE-4 NOC",desc:"TRE-4 से संबंधित NOC प्रक्रिया के लिए उपयोगी टूल।",category:"शिक्षक सेवाएँ",icon:"📝",url:"https://mayankkrishna79-max.github.io/NOC/"},
+ {name:"Transfer Report",desc:"स्थानांतरण से संबंधित प्रतिवेदन तैयार करने के लिए।",category:"स्थानांतरण",icon:"🔁",url:"https://mayankkrishna79-max.github.io/Prativedan/"},
+ {name:"Chetna Satra Archive",desc:"चेतना सत्र की उपलब्ध सामग्री और PDF संग्रह।",category:"शिक्षण सामग्री",icon:"📚",url:"https://drive.google.com/drive/folders/1E1gp0s0jIKwKk7ljazMZdQXe7TTioiKa"}
+];
+const grid=document.getElementById('grid'),filters=document.getElementById('filters'),search=document.getElementById('search');
+let active='सभी';
+const categories=['सभी',...new Set(TOOLS.map(t=>t.category))];
+document.getElementById('toolCount').textContent=TOOLS.length;
+document.getElementById('categoryCount').textContent=categories.length-1;
+function renderFilters(){filters.innerHTML='';categories.forEach(c=>{const b=document.createElement('button');b.className='filter'+(active===c?' active':'');b.textContent=c;b.onclick=()=>{active=c;renderFilters();render()};filters.appendChild(b)})}
+function render(){
+ const q=search.value.trim().toLocaleLowerCase();
+ const items=TOOLS.filter(t=>(active==='सभी'||t.category===active)&&[t.name,t.desc,t.category].join(' ').toLocaleLowerCase().includes(q));
+ grid.innerHTML='';
+ items.forEach(t=>{const card=document.createElement('article');card.className='tool';
+ const head=document.createElement('div');head.className='tool-head';
+ const ico=document.createElement('div');ico.className='ico';ico.textContent=t.icon;
+ const tag=document.createElement('span');tag.className='tag';tag.textContent=t.category;head.append(ico,tag);
+ const h=document.createElement('h3');h.textContent=t.name;
+ const p=document.createElement('p');p.textContent=t.desc;
+ const a=document.createElement('a');a.className='open';a.href=t.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='टूल खोलें ↗';
+ card.append(head,h,p,a);grid.appendChild(card)});
+ document.getElementById('heading').textContent=active==='सभी'?'सभी टूल्स':active;
+ document.getElementById('resultCount').textContent=items.length+' टूल';
+ document.getElementById('empty').style.display=items.length?'none':'block';
+}
+search.addEventListener('input',render);renderFilters();render();
+</script>
+</body>
+</html>
